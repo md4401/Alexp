@@ -1,0 +1,17 @@
+{
+  "name": "jarvis-server",
+  "version": "1.0.0",
+  "description": "Emissor de credenciais temporárias para o Jarvis (OpenAI Realtime)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "check:openai": "node scripts/check-openai.js",
+    "gen:token": "node scripts/gen-token.js"
+  },
+  "devDependencies": {
+    "ws": "^8.18.0"
+  }
+}

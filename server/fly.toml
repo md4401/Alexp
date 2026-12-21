@@ -1,0 +1,20 @@
+# Fly.io: cd server && fly launch --no-deploy --copy-config && fly secrets set OPENAI_API_KEY=... APP_TOKENS=... && fly deploy
+app = "jarvis-server"   # troque por um nome único
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  OPENAI_REALTIME_MODEL = "gpt-realtime-2.1-mini"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  min_machines_running = 1
+  [[http_service.checks]]
+    path = "/healthz"
+    interval = "30s"
+    timeout = "3s"

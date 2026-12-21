@@ -1,0 +1,16 @@
+# Blueprint do Render: New + > Blueprint, aponte para este repositório.
+services:
+  - type: web
+    name: jarvis-server
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    plan: starter            # o plano free "dorme" e atrasa o 1º pedido
+    healthCheckPath: /healthz
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # você digita no painel; nunca no repositório
+      - key: APP_TOKENS
+        sync: false
+      - key: OPENAI_REALTIME_MODEL
+        value: gpt-realtime-2.1-mini
