@@ -1,0 +1,28 @@
+# segredos — nunca versionar
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+secrets/
+
+# node
+node_modules/
+
+# esp-idf
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+firmware/test/host_test
+
+# android
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+*.apk
+*.aab
+.DS_Store
