@@ -63,3 +63,9 @@ Ative "instalar apps desconhecidos" e instale `dist/jarvis-debug.apk` (ou `adb i
 - *Não acha o ESP*: Bluetooth ligado? Permissão "dispositivos próximos"? Reinicie o ESP (logs: `idf.py monitor`, deve mostrar "anunciando como Jarvis").
 - *Sem fone na lista*: o fone precisa estar **conectado** ao celular. Alguns fones só expõem microfone em modo de chamada.
 - *Erro 401 do servidor*: token do app diferente de `APP_TOKENS`. *502*: chave/modelo da OpenAI (veja `check:openai`).
+
+## Deploy pronto (escolha um)
+- **Render:** `render.yaml` na raiz (Blueprint). Defina `OPENAI_API_KEY` e `APP_TOKENS` no painel.
+- **Fly.io:** `server/fly.toml` (comandos no próprio arquivo).
+- **Qualquer Docker:** `server/Dockerfile`, porta `$PORT` (padrão 8080), `GET /healthz`.
+Depois do deploy: `curl https://SEU-HOST/healthz`, rode `npm run check:openai` e coloque a URL https e o token no app.
