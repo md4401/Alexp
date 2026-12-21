@@ -14,3 +14,5 @@ CONFIG_BT_NIMBLE_SM_SC=n
 # Reinicia sozinho se algo travar (a placa roda sem PC)
 CONFIG_ESP_TASK_WDT_EN=y
 CONFIG_ESP_SYSTEM_PANIC_REBOOT=y
+# Tick de 1 ms: o polling do botão (5 ms) precisa de resolução
+CONFIG_FREERTOS_HZ=1000

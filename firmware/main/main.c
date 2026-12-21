@@ -34,7 +34,9 @@ static void button_task(void *arg) {
             jarvis_ble_send_event(db.stable ? JV_EVT_HB_DOWN : JV_EVT_HB_UP);
             last_hb = t;
         }
-        vTaskDelay(pdMS_TO_TICKS(POLL_MS));
+        // nunca 0 ticks: com tick lento, vTaskDelay(0) não bloqueia e trava o watchdog da IDLE0
+        TickType_t d = pdMS_TO_TICKS(POLL_MS);
+        vTaskDelay(d > 0 ? d : 1);
     }
 }
 
